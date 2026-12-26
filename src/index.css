@@ -1,0 +1,370 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Segoe UI Variable Display", "Segoe UI", "Fraunces", system-ui, sans-serif;
+  --font-sans: "Segoe UI Variable", "Segoe UI", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "Cascadia Code", "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --studio-accent: #0067c0;
+  --studio-surface: #f1f5f9;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--studio-surface);
+    color: #1b1b1b;
+    transition: background-color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: transparent;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--studio-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Windows 11 Mica ambient translucent backdrops */
+html[data-surface="paper"] body,
+html:not([data-surface]) body {
+  background-color: #f3f3f3;
+  background-image:
+    radial-gradient(at 12% 8%, rgba(169, 206, 244, 0.42) 0px, transparent 52%),
+    radial-gradient(at 88% 12%, rgba(214, 201, 245, 0.32) 0px, transparent 48%),
+    radial-gradient(at 72% 88%, rgba(186, 224, 222, 0.34) 0px, transparent 52%),
+    radial-gradient(at 16% 86%, rgba(232, 238, 246, 0.55) 0px, transparent 50%);
+  background-attachment: fixed;
+}
+
+html[data-surface="warm"] body {
+  background-color: #f4efe6;
+  background-image:
+    radial-gradient(at 12% 10%, rgba(238, 219, 189, 0.48) 0px, transparent 54%),
+    radial-gradient(at 88% 18%, rgba(226, 208, 194, 0.35) 0px, transparent 50%),
+    radial-gradient(at 70% 90%, rgba(218, 226, 214, 0.35) 0px, transparent 52%);
+  background-attachment: fixed;
+}
+
+html[data-surface="slate"] body {
+  background-color: #e8eef4;
+  background-image:
+    radial-gradient(at 14% 12%, rgba(186, 212, 236, 0.45) 0px, transparent 52%),
+    radial-gradient(at 86% 16%, rgba(202, 214, 234, 0.38) 0px, transparent 48%),
+    radial-gradient(at 60% 88%, rgba(196, 220, 224, 0.36) 0px, transparent 50%);
+  background-attachment: fixed;
+}
+
+/* Windows 11 Acrylic card elevation */
+.win11-acrylic-bar {
+  background-color: rgba(248, 250, 252, 0.74);
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  border-color: rgba(15, 23, 42, 0.08);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset;
+}
+
+.win11-dock {
+  background-color: rgba(248, 250, 252, 0.78);
+  backdrop-filter: blur(28px) saturate(170%);
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow:
+    0 8px 28px rgba(15, 23, 42, 0.08),
+    0 1px 0 rgba(255, 255, 255, 0.8) inset;
+}
+
+/* Light-mode elevated Fluent cards */
+html:not([data-surface="dark"]) .bg-white {
+  background-color: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(14px) saturate(130%);
+  -webkit-backdrop-filter: blur(14px) saturate(130%);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+html:not([data-surface="dark"]) .border-\[\#e2e4e1\],
+html:not([data-surface="dark"]) .border-\[\#d8dbd7\],
+html:not([data-surface="dark"]) .border-\[\#d4d8d3\] {
+  border-color: rgba(15, 23, 42, 0.09);
+}
+
+html:not([data-surface="dark"]) .bg-\[\#ebebea\],
+html:not([data-surface="dark"]) .bg-\[\#f1f2f0\] {
+  background-color: rgba(15, 23, 42, 0.055);
+}
+
+/* Keep active tool pills crisp & bright */
+html:not([data-surface="dark"]) .bg-\[\#ebebea\] .bg-white,
+html:not([data-surface="dark"]) .bg-\[\#f1f2f0\] .bg-white {
+  background-color: #ffffff;
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.08),
+    0 0 0 1px rgba(15, 23, 42, 0.04);
+}
+
+/* Windows 11 Fluent range slider with outer disc + inner accent dot */
+input[type="range"].studio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 24px;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].studio-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.16);
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  margin-top: -7px;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--studio-accent);
+  border: 4px solid #ffffff;
+  box-shadow:
+    0 0 0 1px rgba(15, 23, 42, 0.14),
+    0 2px 5px rgba(15, 23, 42, 0.16);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), border-width 140ms ease;
+}
+
+input[type="range"].studio-slider:hover::-webkit-slider-thumb {
+  transform: scale(1.08);
+  border-width: 3px;
+}
+
+input[type="range"].studio-slider:active::-webkit-slider-thumb {
+  transform: scale(0.98);
+  border-width: 5px;
+}
+
+input[type="range"].studio-slider::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.16);
+}
+
+input[type="range"].studio-slider::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--studio-accent);
+  border: 4px solid #ffffff;
+  box-shadow:
+    0 0 0 1px rgba(15, 23, 42, 0.14),
+    0 2px 5px rgba(15, 23, 42, 0.16);
+}
+
+html[data-reduce-motion="true"] *,
+html[data-reduce-motion="true"] *::before,
+html[data-reduce-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* Windows 11 Mica Dark Mode */
+html[data-surface="dark"] {
+  color-scheme: dark;
+  color: #f3f5f8;
+}
+
+html[data-surface="dark"] body {
+  background-color: #191d22;
+  background-image:
+    radial-gradient(at 10% 8%, rgba(36, 72, 112, 0.34) 0px, transparent 52%),
+    radial-gradient(at 88% 12%, rgba(62, 48, 92, 0.24) 0px, transparent 48%),
+    radial-gradient(at 74% 90%, rgba(28, 76, 82, 0.24) 0px, transparent 52%);
+  background-attachment: fixed;
+  color: #f3f5f8;
+}
+
+html[data-surface="dark"] .win11-acrylic-bar {
+  background-color: rgba(28, 33, 39, 0.78);
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05) inset;
+}
+
+html[data-surface="dark"] .win11-dock {
+  background-color: rgba(31, 36, 43, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.42),
+    0 1px 0 rgba(255, 255, 255, 0.06) inset;
+}
+
+/* Elevated Fluent cards & modals in dark mode */
+html[data-surface="dark"] .bg-white {
+  background-color: rgba(37, 42, 49, 0.82);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+}
+
+html[data-surface="dark"] .bg-\[\#fafbfa\],
+html[data-surface="dark"] .bg-\[\#fbfbf9\],
+html[data-surface="dark"] .bg-\[\#f6f6f5\] {
+  background-color: rgba(27, 31, 37, 0.82);
+}
+
+html[data-surface="dark"] .bg-\[\#f4f6f4\],
+html[data-surface="dark"] .bg-\[\#f2f5f3\],
+html[data-surface="dark"] .bg-\[\#f2f3f1\],
+html[data-surface="dark"] .bg-\[\#f1f2f0\],
+html[data-surface="dark"] .bg-\[\#f0f2ef\],
+html[data-surface="dark"] .bg-\[\#f0f1ef\],
+html[data-surface="dark"] .bg-\[\#ebebea\],
+html[data-surface="dark"] .bg-\[\#e9ebe8\],
+html[data-surface="dark"] .bg-\[\#efeeec\] {
+  background-color: rgba(255, 255, 255, 0.07);
+}
+
+html[data-surface="dark"] .hover\:bg-\[\#f0f1ef\]:hover,
+html[data-surface="dark"] .hover\:bg-\[\#f2f3f1\]:hover,
+html[data-surface="dark"] .hover\:bg-\[\#efeeec\]:hover,
+html[data-surface="dark"] .hover\:bg-\[\#e5ede8\]:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Preserve pure white archival drawing canvas so sketch strokes & WebGL luminance stay exact */
+html[data-surface="dark"] canvas.bg-white,
+html[data-surface="dark"] .sketch-paper-keep {
+  background-color: #ffffff;
+}
+
+/* Subtle dark glass hairline borders & dividers */
+html[data-surface="dark"] .border-\[\#e2e4e1\],
+html[data-surface="dark"] .border-\[\#e8eae7\],
+html[data-surface="dark"] .border-\[\#eceee9\],
+html[data-surface="dark"] .border-\[\#d8dbd7\],
+html[data-surface="dark"] .border-\[\#d4d8d3\],
+html[data-surface="dark"] .border-\[\#dcdfdb\],
+html[data-surface="dark"] .border-\[\#c2c7c1\] {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+html[data-surface="dark"] .divide-\[\#eceee9\] > :not(:first-child) {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+html[data-surface="dark"] .bg-black\/\[0\.045\] {
+  background-color: rgba(255, 255, 255, 0.09);
+}
+
+html[data-surface="dark"] .hover\:bg-black\/\[0\.035\]:hover,
+html[data-surface="dark"] .hover\:bg-black\/\[0\.05\]:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+html[data-surface="dark"] .border-black\/15,
+html[data-surface="dark"] .border-black\/10 {
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+html[data-surface="dark"] .ring-black\/10 {
+  --tw-ring-color: rgba(255, 255, 255, 0.14);
+}
+
+/* Crisp readable ink hierarchy */
+html[data-surface="dark"] .text-\[\#181a18\] {
+  color: #f5f7fa;
+}
+
+html[data-surface="dark"] .text-\[\#2d322e\],
+html[data-surface="dark"] .text-\[\#3b403c\] {
+  color: #e0e5ec;
+}
+
+html[data-surface="dark"] .text-\[\#474d48\],
+html[data-surface="dark"] .text-\[\#4e544f\] {
+  color: #c8d0db;
+}
+
+html[data-surface="dark"] .text-\[\#555b56\],
+html[data-surface="dark"] .text-\[\#595f5a\],
+html[data-surface="dark"] .text-\[\#6a706b\] {
+  color: #9ea8b6;
+}
+
+html[data-surface="dark"] .text-\[\#2d4a3e\] {
+  color: #78b9f5;
+}
+
+html[data-surface="dark"] .hover\:text-\[\#181a18\]:hover {
+  color: #ffffff;
+}
+
+/* Native inputs, textareas, and selects */
+html[data-surface="dark"] input[type="text"],
+html[data-surface="dark"] input[type="url"],
+html[data-surface="dark"] input[type="search"],
+html[data-surface="dark"] textarea,
+html[data-surface="dark"] select {
+  background-color: rgba(20, 24, 29, 0.85);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #f5f7fa;
+}
+
+html[data-surface="dark"] input::placeholder,
+html[data-surface="dark"] textarea::placeholder {
+  color: #7d8796;
+}
+
+/* Windows 11 Slider track & thumb on dark surfaces */
+html[data-surface="dark"] input[type="range"].studio-slider::-webkit-slider-runnable-track {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+html[data-surface="dark"] input[type="range"].studio-slider::-moz-range-track {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+html[data-surface="dark"] input[type="range"].studio-slider::-webkit-slider-thumb {
+  border-color: #323842;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.18),
+    0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+html[data-surface="dark"] input[type="range"].studio-slider::-moz-range-thumb {
+  border-color: #323842;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.18),
+    0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+/* Active pill contrast inside dark segmented controls */
+html[data-surface="dark"] .bg-\[\#ebebea\] .bg-white,
+html[data-surface="dark"] .bg-\[\#f1f2f0\] .bg-white {
+  background-color: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+}
+
+html[data-surface="dark"] .bg-\[\#fdf2f2\] {
+  background-color: rgba(159, 45, 45, 0.2);
+}
+
+html[data-surface="dark"] .text-\[\#9f2d2d\] {
+  color: #f49b9b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

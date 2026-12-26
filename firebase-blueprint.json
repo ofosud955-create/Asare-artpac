@@ -1,0 +1,304 @@
+{
+  "entities": {
+    "AdminMember": {
+      "title": "AdminMember",
+      "description": "Authorized developer or instructor UID with moderation access.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "grantedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "grantedBy", "createdAt"]
+    },
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Public artist profile visible to signed-in art class members without PII.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "bio": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "photoUrl": {
+          "type": "string",
+          "format": "uri",
+          "maxLength": 500,
+          "pattern": "^https://"
+        },
+        "studioFocus": {
+          "type": "string",
+          "enum": ["River Stone", "Aged Bark", "Wind Sand", "Cotton Paper", "Forest Moss", "Water Ripples", "Mixed Studies"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "studioFocus", "createdAt", "updatedAt"]
+    },
+    "PrivateAccount": {
+      "title": "PrivateAccount",
+      "description": "Owner-only account record isolating email PII.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 180
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "createdAt", "updatedAt"]
+    },
+    "SavedTexture": {
+      "title": "SavedTexture",
+      "description": "Saved procedural texture recipe tied to a user account.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "material": {
+          "type": "string",
+          "enum": ["stone", "bark", "sand", "paper", "moss", "water"]
+        },
+        "noiseType": {
+          "type": "string",
+          "enum": ["perlin", "simplex", "value", "worley"]
+        },
+        "noiseIntensity": { "type": "number" },
+        "influence": { "type": "number" },
+        "scale": { "type": "number" },
+        "warp": { "type": "number" },
+        "relief": { "type": "number" },
+        "octaves": { "type": "number" },
+        "lightAngle": { "type": "number" },
+        "seed": { "type": "number" },
+        "visibility": {
+          "type": "string",
+          "enum": ["private", "class"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "ownerName",
+        "title",
+        "material",
+        "influence",
+        "scale",
+        "warp",
+        "relief",
+        "octaves",
+        "lightAngle",
+        "seed",
+        "visibility",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ClassTopic": {
+      "title": "ClassTopic",
+      "description": "Art class discussion or critique topic visible to signed-in members.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 100
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 420
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Critique", "Material Study", "Code & Shaders", "Open Studio"]
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "materialRef": {
+          "type": "string",
+          "enum": ["stone", "bark", "sand", "paper", "moss", "water"]
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["class"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "title",
+        "prompt",
+        "category",
+        "authorId",
+        "authorName",
+        "materialRef",
+        "visibility",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ClassMessage": {
+      "title": "ClassMessage",
+      "description": "Single message inside an art class conversation topic with optional texture recipe reference.",
+      "type": "object",
+      "properties": {
+        "topicId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 800
+        },
+        "materialRef": {
+          "type": "string",
+          "enum": ["stone", "bark", "sand", "paper", "moss", "water"]
+        },
+        "seedRef": {
+          "type": "number"
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["class"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "topicId",
+        "authorId",
+        "authorName",
+        "text",
+        "visibility",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "AdminMember" },
+      "description": "Authorized developer/instructor UIDs for system management and classroom moderation."
+    },
+    "/users/{userId}/public/profile": {
+      "schema": { "$ref": "PublicProfile" },
+      "description": "Public artist profile for class conversation display names."
+    },
+    "/users/{userId}/private/info": {
+      "schema": { "$ref": "PrivateAccount" },
+      "description": "Isolated owner-only email and account record."
+    },
+    "/savedTextures/{textureId}": {
+      "schema": { "$ref": "SavedTexture" },
+      "description": "Saved procedural texture recipes owned by users or shared to class."
+    },
+    "/classTopics/{topicId}": {
+      "schema": { "$ref": "ClassTopic" },
+      "description": "Art class conversation threads and critique prompts."
+    },
+    "/classTopics/{topicId}/messages/{messageId}": {
+      "schema": { "$ref": "ClassMessage" },
+      "description": "Real-time messages inside each art class conversation topic."
+    }
+  }
+}

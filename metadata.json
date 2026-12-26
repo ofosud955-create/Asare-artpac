@@ -1,0 +1,6 @@
+{
+  "name": "Graine",
+  "description": "Transform hand-drawn sketches into natural procedural textures using GLSL shaders, JavaScript, SVG filters, Python, and CSS.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
